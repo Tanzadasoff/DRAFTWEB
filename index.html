@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Модель ООН Кыргызстан | KYRGYZ MUN</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Montserrat & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafcfd;
+            color: #1a2c3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .logo-text, .hero-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* header / navigation */
+        header {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            background: #1e3a5f;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 50, 80, 0.15);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: #0a2f44;
+        }
+
+        .logo-text span {
+            font-weight: 400;
+            color: #2c7a64;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1f3b4c;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #1f8a6b;
+        }
+
+        .mun-btn {
+            background: #1e5f4b;
+            color: white !important;
+            padding: 8px 20px;
+            border-radius: 40px;
+            transition: all 0.2s;
+        }
+
+        .mun-btn:hover {
+            background: #124e3d;
+            transform: scale(1.02);
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #eef6f0 0%, #ffffff 100%);
+            padding: 80px 0 90px;
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-badge {
+            background: #deede8;
+            color: #166753;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #0a2f2b;
+            margin-bottom: 20px;
+        }
+
+        .hero-title i {
+            color: #2c7a64;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: #2c4b5a;
+            max-width: 550px;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #1e5f4b;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #0e4637;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #1e5f4b;
+            color: #1e5f4b;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: #e0f0ea;
+            border-color: #124e3d;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 32px;
+            box-shadow: 0 25px 35px -12px rgba(0,0,0,0.1);
+        }
+
+        /* section titles */
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #1a3e3a;
+            position: relative;
+            display: inline-block;
+        }
+        .section-sub {
+            color: #4a6a78;
+            max-width: 700px;
+            margin-bottom: 48px;
+        }
+
+        /* committees */
+        .committees {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 32px 24px;
+            flex: 1 1 260px;
+            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eef2f0;
+            transition: all 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 36px -12px rgba(30, 95, 75, 0.12);
+            border-color: #c7dfd6;
+        }
+
+        .card-icon {
+            font-size: 2.6rem;
+            color: #1f8a6b;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .card p {
+            color: #3c5c6b;
+            font-size: 0.9rem;
+        }
+
+        /* about / dates */
+        .about-section {
+            background: #f6fbf9;
+            padding: 80px 0;
+        }
+
+        .info-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+        }
+
+        .info-text {
+            flex: 1.5;
+        }
+
+        .info-stats {
+            flex: 1;
+            background: white;
+            border-radius: 32px;
+            padding: 32px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+            border: 1px solid #dde9e3;
+        }
+
+        .stat-item {
+            margin-bottom: 28px;
+        }
+
+        .stat-number {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: #1e5f4b;
+        }
+
+        /* agenda */
+        .agenda {
+            padding: 80px 0;
+            background: white;
+        }
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            max-width: 700px;
+        }
+        .timeline-item {
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            border-left: 3px solid #8fc1b0;
+            padding-left: 28px;
+        }
+        .timeline-date {
+            font-weight: 700;
+            color: #1e5f4b;
+            min-width: 100px;
+        }
+
+        /* registration form */
+        .registration {
+            background: linear-gradient(120deg, #eef3ef, #ffffff);
+            padding: 80px 0;
+        }
+
+        .form-card {
+            background: white;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 40px 48px;
+            border-radius: 48px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            border: 1px solid #cbe4db;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 32px;
+            border: 1px solid #d0ddd8;
+            font-family: 'Inter', sans-serif;
+            transition: 0.2s;
+            background: #fefefe;
+        }
+
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: #1f8a6b;
+            box-shadow: 0 0 0 3px rgba(31, 138, 107, 0.2);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .form-row .input-group {
+            flex: 1;
+        }
+
+        .submit-btn {
+            background: #1e5f4b;
+            width: 100%;
+            padding: 14px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            color: white;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .submit-btn:hover {
+            background: #0d4638;
+        }
+
+        /* footer */
+        footer {
+            background: #0d2c2a;
+            color: #cddfda;
+            padding: 48px 0 24px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo p {
+            margin-top: 12px;
+            max-width: 280px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 16px;
+        }
+        .footer-links a {
+            color: #b9d4cb;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        .social-icons a {
+            color: white;
+            margin-right: 16px;
+            font-size: 1.3rem;
+        }
+
+        .copyright {
+            border-top: 1px solid #2a534b;
+            padding-top: 24px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        /* modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-card {
+            background: white;
+            max-width: 400px;
+            padding: 32px;
+            border-radius: 32px;
+            text-align: center;
+        }
+        @media (max-width: 800px) {
+            .navbar {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .hero-title {
+                font-size: 2.3rem;
+            }
+            .form-card {
+                padding: 28px 24px;
+            }
+            .container {
+                padding: 0 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-globe-asia"></i></div>
+                <div class="logo-text">KYRGYZ <span>MUN</span></div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#committees">Комитеты</a></li>
+                <li><a href="#agenda">Программа</a></li>
+                <li><a href="#register" class="mun-btn">Регистрация</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge"><i class="fas fa-un"></i>  Официальное мероприятие</div>
+                <h1 class="hero-title">Модель ООН <br> Кыргызстан 2025</h1>
+                <p class="hero-desc">Станьте частью глобального диалога. Дипломатия, лидерство и устойчивое развитие в самом сердце Центральной Азии.</p>
+                <div class="hero-buttons">
+                    <a href="#register" class="btn-primary">Зарегистрироваться <i class="fas fa-arrow-right"></i></a>
+                    <a href="#about" class="btn-outline">Узнать больше</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://placehold.co/600x450/f0f5f2/2c7a64?text=UN+Assembly+KG" alt="Модель ООН Кыргызстан">
+            </div>
+        </div>
+    </section>
+
+    <!-- About + facts -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-text">
+                    <h2 class="section-title">О конференции</h2>
+                    <p style="font-size:1.05rem; margin: 20px 0 20px;">KYRGYZ MUN — это крупнейшая студенческая конференция, воссоздающая работу органов Организации Объединенных Наций. Участники из разных стран обсуждают глобальные вызовы, разрабатывают резолюции и оттачивают навыки переговоров.</p>
+                    <p>В 2025 году мы собираем делегатов со всего Кыргызстана и ближнего зарубежья. Наши комитеты работают на русском, английском и официальных языках ООН. Погружение в культуру дипломатии, нетворкинг и незабываемая атмосфера.</p>
+                </div>
+                <div class="info-stats">
+                    <div class="stat-item"><span class="stat-number">300+</span><br>участников</div>
+                    <div class="stat-item"><span class="stat-number">6</span><br>действующих комитетов</div>
+                    <div class="stat-item"><span class="stat-number">15+</span><br>стран-участниц</div>
+                    <div class="stat-item"><span class="stat-number">26-28</span><br>сентября 2025, Бишкек</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Committees -->
+    <section id="committees" class="committees">
+        <div class="container">
+            <h2 class="section-title">Комитеты</h2>
+            <p class="section-sub">Выберите комитет, соответствующий вашим интересам, и станьте делегатом.</p>
+            <div class="cards-grid">
+                <div class="card"><div class="card-icon"><i class="fas fa-gavel"></i></div><h3>ГА ООН</h3><p>Глобальные вопросы, международная безопасность и сотрудничество.</p></div>
+                <div class="card"><div class="card-icon"><i class="fas fa-dove"></i></div><h3>Совет Безопасности</h3><p>Кризис-менеджмент, резолюции по поддержанию мира.</p></div>
+                <div class="card"><div class="card-icon"><i class="fas fa-leaf"></i></div><h3>UNEP</h3><p>Экологическая программа: климат, биоразнообразие, устойчивость.</p></div>
+                <div class="card"><div class="card-icon"><i class="fas fa-venus-mars"></i></div><h3>CSW</h3><p>Статус женщин, гендерное равенство и расширение прав.</p></div>
+                <div class="card"><div class="card-icon"><i class="fas fa-microphone-alt"></i></div><h3>ЮНЕСКО</h3><p>Образование, наука и культура в цифровую эпоху.</p></div>
+                <div class="card"><div class="card-icon"><i class="fas fa-handshake"></i></div><h3>Экономический совет</h3><p>Торговля, развитие и цифровая трансформация.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agenda -->
+    <section id="agenda" class="agenda">
+        <div class="container">
+            <h2 class="section-title">Программа конференции</h2>
+            <p class="section-sub">Три дня интенсивных дебатов, тренингов и культурной программы в Бишкеке.</p>
+            <div class="timeline">
+                <div class="timeline-item"><div class="timeline-date"><i class="far fa-calendar-alt"></i> 26 сент</div><div><strong>Открытие & Keynote</strong><br>Церемония открытия, лекция от посла, формирование комитетов.</div></div>
+                <div class="timeline-item"><div class="timeline-date"><i class="far fa-calendar-alt"></i> 27 сент</div><div><strong>Комитетные сессии I-II</strong><br>Дебаты, лоббирование, написание резолюций, мастер-классы.</div></div>
+                <div class="timeline-item"><div class="timeline-date"><i class="far fa-calendar-alt"></i> 28 сент</div><div><strong>Голосование, церемония закрытия</strong><br>Принятие резолюций, награждение лучших делегатов, Gala reception.</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration form -->
+    <section id="register" class="registration">
+        <div class="container">
+            <div class="form-card">
+                <h2 class="section-title" style="font-size:1.9rem; margin-bottom: 8px;">Регистрация делегата</h2>
+                <p style="margin-bottom: 28px;">Заполните форму, чтобы стать частью KYRGYZ MUN 2025</p>
+                <form id="munForm">
+                    <div class="form-row">
+                        <div class="input-group"><input type="text" id="firstName" placeholder="Имя" required></div>
+                        <div class="input-group"><input type="text" id="lastName" placeholder="Фамилия" required></div>
+                    </div>
+                    <div class="input-group"><input type="email" id="email" placeholder="Электронная почта" required></div>
+                    <div class="input-group"><input type="tel" id="phone" placeholder="Номер телефона"></div>
+                    <div class="form-row">
+                        <div class="input-group"><select id="committeeSelect"><option value="">Выберите комитет</option><option>ГА ООН</option><option>Совет Безопасности</option><option>UNEP</option><option>CSW</option><option>ЮНЕСКО</option><option>Экономический совет</option></select></div>
+                        <div class="input-group"><select id="level"><option value="">Уровень английского</option><option>Начальный</option><option>Средний</option><option>Продвинутый</option><option>Свободный</option></select></div>
+                    </div>
+                    <div class="input-group"><textarea rows="2" placeholder="Опыт участия в MUN / мотивация (необязательно)"></textarea></div>
+                    <button type="submit" class="submit-btn">Отправить заявку <i class="fas fa-paper-plane"></i></button>
+                    <p style="font-size: 0.75rem; text-align: center; margin-top: 18px;">Регистрация бесплатна. Оргкомитет свяжется с вами в течение 3 дней.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo" style="margin-bottom: 12px;"><div class="logo-icon" style="background:#2c7a64;"><i class="fas fa-globe-asia"></i></div><span style="color:white; font-weight:bold;">KYRGYZ MUN</span></div>
+                <p>Модель ООН в Кыргызстане — платформа для молодых лидеров и будущих дипломатов.</p>
+            </div>
+            <div class="footer-links">
+                <div><h4>Навигация</h4><a href="#about">О нас</a><a href="#committees">Комитеты</a><a href="#agenda">Программа</a><a href="#register">Регистрация</a></div>
+                <div><h4>Контакты</h4><a href="#"><i class="fas fa-envelope"></i> info@kyrgyzmun.kg</a><a href="#"><i class="fas fa-phone-alt"></i> +996 312 90 20 20</a><a href="#"><i class="fas fa-map-marker-alt"></i> г. Бишкек, пр. Чуй 219</a></div>
+                <div><h4>Соцсети</h4><div class="social-icons"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-telegram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a></div></div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2025 Модель ООН Кыргызстан. Все права защищены. Дебатируя настоящее — создаём будущее.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- modal success -->
+<div id="successModal" class="modal">
+    <div class="modal-card">
+        <i class="fas fa-check-circle" style="font-size: 48px; color:#1e5f4b; margin-bottom: 16px;"></i>
+        <h3>Заявка принята!</h3>
+        <p>Спасибо за регистрацию. Наши координаторы свяжутся с вами для подтверждения участия.</p>
+        <button id="closeModalBtn" style="margin-top: 24px; background:#1e5f4b; border:none; padding: 10px 28px; border-radius: 50px; color:white; cursor:pointer;">Закрыть</button>
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById('munForm');
+    const modal = document.getElementById('successModal');
+    const closeModal = document.getElementById('closeModalBtn');
+    
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        // simple validation
+        const firstName = document.getElementById('firstName').value.trim();
+        const lastName = document.getElementById('lastName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const committee = document.getElementById('committeeSelect').value;
+        if(!firstName || !lastName || !email) {
+            alert("Пожалуйста, заполните имя, фамилию и email.");
+            return;
+        }
+        if(!email.includes('@') || !email.includes('.')) {
+            alert("Введите корректный email адрес.");
+            return;
+        }
+        if(!committee) {
+            alert("Пожалуйста, выберите комитет.");
+            return;
+        }
+        // show modal
+        modal.style.display = 'flex';
+        form.reset();
+    });
+    
+    closeModal.addEventListener('click', function() {
+        modal.style.display = 'none';
+    });
+    window.addEventListener('click', function(e) {
+        if(e.target === modal) modal.style.display = 'none';
+    });
+    
+    // smooth anchor scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if(targetId === "#" || targetId === "") return;
+            const targetElem = document.querySelector(targetId);
+            if(targetElem) {
+                e.preventDefault();
+                targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
